@@ -61,9 +61,7 @@ tail -f app.log | distile --top
 ## Install
 
 ```bash
-brew tap kguelseven/distile https://github.com/kguelseven/distile
-brew trust kguelseven/distile
-brew install distile
+brew install kguelseven/distile/distile
 ```
 
 The tap URL is needed because the formula ships in this repo rather than a separate
