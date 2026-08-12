@@ -1,16 +1,12 @@
-# Homebrew formula for distile.
+# Homebrew formula for distile. Released from kguelseven/distile via
+# .github/workflows/release.yml, which rewrites url and sha256 below.
 #
-# This lives in the distile repo itself rather than a separate homebrew-distile tap,
-# so releasing needs no cross-repo token: .github/workflows/release.yml rewrites the
-# url and sha256 below using the built-in GITHUB_TOKEN. The cost is that users tap
-# with an explicit URL once (see README).
-#
-# Homebrew always reads this from the default branch, never from a tag, so the copy
-# on a tagged commit intentionally lags one release behind.
+# Homebrew reads this from the default branch, never from a tag.
 #
 # Directory must be Formula/, not the also-valid HomebrewFormula/: Homebrew's rubocop
 # exempts "**/{Formula,Casks}/**/*.rb" from Style/FrozenStringLiteralComment, so the
 # other name fails `brew audit --strict`.
+
 class Distile < Formula
   desc "Streaming log template extractor (Drain algorithm) - local, offline, dev-time"
   homepage "https://github.com/kguelseven/distile"
