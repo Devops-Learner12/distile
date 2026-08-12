@@ -54,13 +54,17 @@ jobs:
       # Homebrew reads the formula from the default branch, so point it at the release we
       # just published. The workflow runs on a detached tag ref, hence the explicit
       # checkout of main; the staged assets are untracked and survive it.
-      - name: Bump Homebrew formula on main
+      - name: Bump Homebrew formula in tap
         run: |
-          git fetch origin main
-          git checkout -B main origin/main
-          sed -i -E "s|^  url .*|  url \"https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/distile-${VERSION}.tar.gz\"|" Formula/distile.rb
-          sed -i -E "s|^  sha256 .*|  sha256 \"${TARBALL_SHA256}\"|" Formula/distile.rb
+          set -euo pipefail
+          git clone --depth 1 \
+            "https://x-access-token:${{ secrets.TAP_TOKEN }}@github.com/kguelseven/homebrew-distile.git" tap
+          sed -i -E \
+            -e "s|^  url .*|  url \"https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/distile-${VERSION}.tar.gz\"|" \
+            -e "s|^  sha256 .*|  sha256 \"${TARBALL_SHA256}\"|" \
+            tap/Formula/distile.rb
+          cd tap
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "distile $VERSION [skip ci]"
-          git push origin main
+          git commit -am "distile $VERSION"
+          git push
